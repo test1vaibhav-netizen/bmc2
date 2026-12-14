@@ -1,0 +1,16 @@
+{
+  "name": "Bun Makkhan Chai — Bareilly",
+  "short_name": "BMC Bareilly",
+  "description": "Gup Shup Ka Adda · QR Dine-In Ordering, Chai AI & Courtyard Adda Lounge",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b4a8f",
+  "theme_color": "#0b4a8f",
+  "icons": [
+    {
+      "src": "/images/logo.webp",
+      "sizes": "240x240",
+      "type": "image/webp"
+    }
+  ]
+}

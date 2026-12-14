@@ -1,0 +1,13 @@
+{
+  "name": "bun-makkhan-chai-bareilly",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bun Makkhan Chai Bareilly — Full-Stack QR Dine-In Ordering, 2.5D Courtyard POS, Adda Lounge & Live Retention App",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "npx vercel dev",
+    "test": "node scripts/verify-backend.mjs"
+  }
+}

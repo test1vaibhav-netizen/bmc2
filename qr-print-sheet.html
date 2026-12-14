@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bun Makkhan Chai Bareilly — 12 Table QR Tent Cards</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f3f7fb; color: #0b4a8f; padding: 20px; }
+    .toolbar { max-width: 960px; margin: 0 auto 20px; background: #0b4a8f; color: #fff; padding: 14px 18px; border-radius: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .toolbar input { flex: 1; min-width: 220px; padding: 8px 12px; border-radius: 10px; border: 2px solid #ffd400; font-weight: 700; color: #0b4a8f; }
+    .toolbar button { padding: 9px 16px; border-radius: 10px; border: none; background: #ffd400; color: #0b4a8f; font-weight: 800; cursor: pointer; }
+    .grid { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: #fff; border: 3px solid #0b4a8f; border-radius: 20px; overflow: hidden; text-align: center; break-inside: avoid; box-shadow: 0 6px 18px rgba(11,74,143,0.12); }
+    .card-top { background: linear-gradient(120deg, #062b59, #0b4a8f, #0093cf); color: #fff; padding: 12px 10px 10px; border-bottom: 4px solid #ffd400; }
+    .card-top img { width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 2px solid #ffd400; display: block; margin: 0 auto 6px; }
+    .brand { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand span { color: #ffd400; }
+    .sub { font-size: 10px; opacity: 0.9; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .card-body { padding: 14px 12px 16px; }
+    .table-pill { display: inline-block; background: #ffd400; color: #0b4a8f; font-family: monospace; font-size: 15px; font-weight: 900; padding: 4px 14px; border-radius: 999px; border: 2px solid #0b4a8f; margin-bottom: 10px; }
+    .qr-wrap { display: flex; justify-content: center; margin-bottom: 8px; }
+    .qr-wrap canvas { border: 2px solid #e0f2fe; border-radius: 12px; padding: 4px; background: #fff; }
+    .cta { font-size: 12px; font-weight: 800; color: #0b4a8f; }
+    .hint { font-size: 10px; color: #0077a8; margin-top: 3px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .grid { gap: 10px; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="font-weight:900;">Bun Makkhan Chai · 12 Table QR Tent Cards</div>
+    <input id="base-url" type="url" value="https://menu.bunmakkhanchai.in" placeholder="https://your-vercel-domain.vercel.app" />
+    <button id="btn-gen" type="button">Update QRs</button>
+    <button id="btn-print" type="button">🖨️ Print A4 Sheet</button>
+  </div>
+  <div id="grid" class="grid"></div>
+  <script>
+    const zones = [
+      'Covered Shed', 'Covered Shed', 'Covered Shed', 'Covered Shed',
+      'Fairy-Lit Courtyard', 'Fairy-Lit Courtyard', 'Fairy-Lit Courtyard', 'Fairy-Lit Courtyard',
+      'Garden Lawn', 'Garden Lawn', 'Garden Lawn', 'Garden Lawn'
+    ];
+    async function renderCards() {
+      const base = (document.getElementById('base-url').value || window.location.origin).replace(/\/$/, '');
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 12; i++) {
+        const num = String(i).padStart(2, '0');
+        const url = `${base}/?table=${num}`;
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-top">
+            <img src="/images/logo.webp" alt="BMC Logo" />
+            <div class="brand">Bun Makkhan <span>Chai</span></div>
+            <div class="sub">Gup Shup Ka Adda · Bareilly</div>
+          </div>
+          <div class="card-body">
+            <div class="table-pill">TABLE ${num}</div>
+            <div class="qr-wrap"><canvas id="qr-${num}"></canvas></div>
+            <div class="cta">Scan to Order, Play &amp; Spin the Kulhad</div>
+            <div class="hint">${zones[i - 1]} · @bunmakkhanchai</div>
+          </div>
+        `;
+        grid.appendChild(card);
+        const canvas = card.querySelector(`#qr-${num}`);
+        if (window.QRCode && canvas) {
+          await window.QRCode.toCanvas(canvas, url, { width: 152, margin: 1, color: { dark: '#0b4a8f', light: '#ffffff' } });
+        }
+      }
+    }
+    if (window.location.origin && window.location.origin.startsWith('http')) {
+      document.getElementById('base-url').value = window.location.origin;
+    }
+    document.getElementById('btn-gen').addEventListener('click', renderCards);
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+    renderCards();
+  </script>
+</body>
+</html>
